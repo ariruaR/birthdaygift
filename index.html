@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAULT // LOCKED</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="safe-chassis" id="safeChassis">
+    <div class="rivet tl"></div>
+    <div class="rivet tr"></div>
+    <div class="rivet bl"></div>
+    <div class="rivet br"></div>
+
+    <!-- В исходнике пусто: наполнение и финальный экран рендерятся только после расшифровки -->
+    <div class="vault-interior" id="vaultInterior"></div>
+
+    <!-- Дверь сейфа -->
+    <div class="safe-door" id="safeDoor">
+      <div class="bolt top"></div>
+      <div class="bolt bottom"></div>
+
+      <div class="lcd-panel">
+        <div class="status-row">
+          <span class="led-indicator">
+            <span class="led-dot" id="ledDot"></span>
+            <span id="statusText">СИНХРОНИЗАЦИЯ...</span>
+          </span>
+          <span>МСК (UTC+3)</span>
+        </div>
+        <div class="countdown-display" id="countdownDisplay">--д --ч --м --с</div>
+        <div class="sync-info" id="syncInfo">Проверка времени через сеть...</div>
+      </div>
+
+      <div class="wheel-wrapper">
+        <div class="vault-wheel" id="vaultWheel">
+          <div class="wheel-spoke"></div>
+          <div class="wheel-spoke"></div>
+          <div class="wheel-spoke"></div>
+          <div class="wheel-hub"></div>
+        </div>
+      </div>
+
+      <div class="code-section">
+        <div class="code-label">КОД ДОСТУПА // ПОЭТАПНЫЙ ВВОД</div>
+        <div class="code-slots" id="codeSlots"></div>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+        <button class="steel-btn" id="unlockBtn" disabled onclick="handleAction()">
+          ПРОВЕРИТЬ СИМВОЛ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Локальный генератор конфига (открывается через index.html?setup=1) -->
+  <div class="setup-panel" id="setupPanel">
+    <h3>ГЕНЕРАТОР CONFIG.JS (ШИФРОВАНИЕ КУПОНОВ И ПОЗДРАВЛЕНИЯ)</h3>
+
+    <label>Секретный пароль (8 символов = по букве с 14 по 20 дек; 7 = с 15 по 20 дек):</label>
+    <input type="text" id="cfgPass" placeholder="Например: KAI2026X" />
+
+    <label>Вариант 1 — Заголовок:</label>
+    <input type="text" id="cfgT1" placeholder="КУПОН: МЕРЧ KAI ANGEL" />
+    <label>Вариант 1 — Описание:</label>
+    <input type="text" id="cfgD1" placeholder="Описание первого варианта" />
+    <label>Вариант 1 — Картинка (необязательно, вошьётся в шифр):</label>
+    <input type="file" id="cfgImg1" accept="image/*" />
+
+    <label>Вариант 2 — Заголовок:</label>
+    <input type="text" id="cfgT2" placeholder="КУПОН: СУММА НА ШМОТКИ" />
+    <label>Вариант 2 — Описание:</label>
+    <input type="text" id="cfgD2" placeholder="Описание второго варианта" />
+    <label>Вариант 2 — Картинка (необязательно, вошьётся в шифр):</label>
+    <input type="file" id="cfgImg2" accept="image/*" />
+
+    <label>Финальный экран после выбора — Заголовок:</label>
+    <input type="text" id="cfgBdayTitle" placeholder="С ДНЁМ РОЖДЕНИЯ!" />
+    <label>Финальный экран — Твоё пожелание:</label>
+    <textarea id="cfgBdayMsg" class="msg-input" placeholder="Текст поздравления (переносы строк сохраняются)..."></textarea>
+    <label>Финальный экран — Картинка (вошьётся в шифр):</label>
+    <input type="file" id="cfgBdayImg" accept="image/*" />
+
+    <button class="steel-btn" id="genBtn" style="margin-top: 12px;" onclick="generateConfigBlock()">
+      ЗАШИФРОВАТЬ И СГЕНЕРИРОВАТЬ CONFIG.JS
+    </button>
+    <button class="steel-btn" style="margin-top: 8px; font-size: 11px; padding: 8px;" onclick="resetLocalProgress()">
+      СБРОСИТЬ СОХРАНЁННЫЕ БУКВЫ (LOCALSTORAGE)
+    </button>
+    <textarea id="cfgOutput" readonly placeholder="Скопируй отсюда содержимое для файла config.js..."></textarea>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
